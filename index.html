@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <title>ORBITAL REGISTA '66</title>
 <meta name="claude:search" content="1966年の宇宙の競技場を舞台に、指1本で11人を指揮するサッカーゲーム。上の画面はHD-2Dの実況、下の画面は作戦盤で、はじくとパスやシュート、選手から引くと走る指示、空いた場所から引くと全体が動く。縦向きと横向きの両方で遊べる。">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{--iv:#F2EBE0;--te:#1F6E78;--de:#124850;--or:#D95B30;--mu:#E0A526;--ch:#2B2A29;--cr:#C8CFD2}
@@ -35,27 +36,28 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .sheet{position:absolute;inset:0;display:none}.sheet.show{display:flex}
 .go{background:var(--or);color:#fff8ec;font-weight:900;font-size:19px;height:56px;padding:0 30px;border-radius:32px 27px 34px 26px;box-shadow:0 5px 0 #7d2f14}.go:active{transform:translateY(4px);box-shadow:0 1px 0 #7d2f14}
 .go.alt{background:var(--te);box-shadow:0 5px 0 #0c3a41}.go.alt:active{box-shadow:0 1px 0 #0c3a41}
-#title{flex-direction:column;align-items:center;gap:20px;background:var(--iv);color:var(--ch);padding:22px 20px;overflow:hidden}
-#title h1{font:400 1px/1 Righteous,sans-serif;text-align:center;color:var(--te);position:relative}#title h1 span{display:block;font-size:46px;letter-spacing:.09em}#title h1 b{display:block;font-weight:400;font-size:70px;color:var(--ch);letter-spacing:.01em}#title h1 em{position:absolute;right:-14px;top:-10px;font-style:normal;font-size:31px;color:var(--or);transform:rotate(8deg)}
+/* タイトル画面標準 v1.1：上は安全域+20px、左右20px、ロゴとボタンの間20px、ボタン56px・間隔12px */
+#title{flex-direction:column;align-items:center;gap:20px;background:#F0E8DD;color:var(--ch);padding:calc(env(safe-area-inset-top,0px) + 20px) calc(env(safe-area-inset-right,0px) + 20px) calc(env(safe-area-inset-bottom,0px) + 20px) calc(env(safe-area-inset-left,0px) + 20px);overflow:hidden}
+#title h1{flex:0 1 auto;min-height:0;width:100%;max-width:420px;display:flex;justify-content:center}#title h1 img{display:block;max-width:100%;max-height:100%;height:auto;object-fit:contain}
 #title p{font-weight:900;font-size:17px;text-align:center}
-#title .go{width:min(100%,320px)}
-#deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#title>*:not(#deco){position:relative}
+#title .go{width:100%}
 #pick{background:var(--de);flex-direction:column;justify-content:center;gap:12px;padding:14px 16px}
 .grp h3{font:900 15px/1.3 "Zen Maru Gothic",sans-serif;margin-bottom:6px}
 .nats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
 .nat{display:flex;align-items:center;justify-content:center;gap:4px;min-height:46px;border-radius:23px;background:#1d5d66;font-size:12px;font-weight:900;white-space:nowrap;letter-spacing:-.04em}.nat i{flex:none;width:15px;height:15px;border-radius:50%;border:4px solid}
 .on{background:var(--iv)!important;color:var(--ch);box-shadow:0 0 0 3px var(--mu)}.off{opacity:.28}
 .forms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.fm{border-radius:18px;background:#1d5d66;padding:6px 3px 5px;font:400 13.5px/1.2 Righteous,sans-serif;white-space:nowrap}.fm svg{display:block;margin:0 auto 3px;height:62px;width:auto;max-width:100%}
-.pbtn{display:flex;justify-content:center;gap:14px;margin-top:4px}.pbtn .alt{padding:0 22px;font-size:16px}
+.pbtn{display:flex;gap:12px;margin-top:4px}.pbtn .go{flex:1;text-align:left;padding:0 24px}
 .land #pick{flex-direction:row;flex-wrap:wrap;align-content:center;gap:10px 24px;padding:8px 24px}.land .grp{width:calc(50% - 12px)}.land .fm svg{height:50px}.land .pbtn{width:100%}.land .nat{min-height:44px}.land .pbtn .go{height:50px}
-.land #title{flex-direction:row;justify-content:space-around;padding:20px}.land #title .m{width:300px}
-#title .m{display:grid;gap:12px;justify-items:center;width:100%}
+#title .m{flex:none;display:grid;gap:12px;justify-items:center;width:100%;max-width:420px}
+.land #title{flex-direction:row;align-items:stretch;gap:20px}.land #title h1{flex:1.2 1 0;min-width:0;max-width:none;align-items:center;overflow:hidden}.land #title h1 img{width:100%;height:100%}
+.land #title .m{flex:1 1 0;min-width:0;align-content:safe center;overflow-y:auto;touch-action:pan-y}
 #card{background:rgba(14,42,47,.8);flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px}.paper{background:var(--iv);color:var(--ch);border-radius:34px 28px 36px 26px;padding:20px 22px;width:min(100%,380px);display:grid;gap:13px}
 .paper h2{font:400 24px/1.2 "Dela Gothic One",sans-serif;text-align:center}.sc{font-size:52px;line-height:1;display:flex;justify-content:center;align-items:center;gap:14px}.sc i{width:22px;height:22px;border-radius:50%;border:4px solid}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:12px;line-height:1.3}.nums b{display:block;font:400 23px/1.15 Righteous,sans-serif}
 .hab{display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:14px;align-items:end;line-height:1.35}.hab b{font:400 22px/1 Righteous,sans-serif}.bar{grid-column:1/3;height:11px;border-radius:9px;background:#d9ccb2;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--or)}.bar.t i{background:var(--te)}
-.note{font-size:14px;line-height:1.55}.btns{display:flex;flex-direction:column;gap:14px;align-items:center;width:min(100%,320px)}.btns .go{width:100%}
-.land #card{flex-direction:row;gap:26px}.land .paper{width:min(62%,560px);gap:8px;padding:14px 24px;grid-template-columns:1fr 1fr;align-items:center}.land .paper h2,.land .paper .note{grid-column:1/3}.land .btns{width:220px}.land .btns .go{padding:0 8px}
+.note{font-size:14px;line-height:1.55}.btns{display:flex;flex-direction:column;gap:12px;align-items:center;width:min(100%,320px)}.btns .go{width:100%;text-align:left;padding:0 24px;white-space:nowrap}
+.land #card{flex-direction:row;gap:26px}.land .paper{width:min(62%,560px);gap:8px;padding:14px 24px;grid-template-columns:1fr 1fr;align-items:center}.land .paper h2,.land .paper .note{grid-column:1/3}.land .btns{width:220px}.land .btns .go{padding:0 16px;font-size:17px}
 #load{position:absolute;inset:0;background:var(--iv);color:var(--ch);display:grid;place-content:center;gap:12px;text-align:center;font-weight:900}#load div{width:200px;height:12px;border-radius:9px;background:#d9ccb2;overflow:hidden}#load i{display:block;height:100%;width:0;background:var(--or);border-radius:9px}
 </style>
 </head>
@@ -65,7 +67,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <button id="pause" aria-label="一時停止"><svg viewBox="0 0 20 20"><path d="M6 3v14M14 3v14" stroke="#F2EBE0" stroke-width="4" stroke-linecap="round"/></svg></button>
 <button id="form" aria-label="メインとサブの布陣を切り替える"><span><span class="num" id="fnow"></span><small id="fsub"></small></span><span id="lean"><svg viewBox="0 0 26 28" fill="#F2EBE0"><path d="M2 10 13 3l11 7-11-4z"/><path d="M2 18l11-7 11 7-11-4z"/><path d="M2 26l11-7 11 7-11-4z"/></svg></span></button>
 <div id="hf"></div><div id="ln"></div><div id="guide">はじく<b>球の行き先</b>選手から引く<b>その人が走る</b>空きから引く<b>全体が動く</b></div><div id="tip" role="status"></div></div>
-<div class="sheet show" id="title"><svg id="deco" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice"></svg><h1 aria-label="ORBITAL REGISTA '66"><span>ORBITAL</span><b>REGISTA</b><em>’66</em></h1><div class="m"><p>声はいらない。<br>指で、11人を動かせ。</p><button class="go" id="start">はじめる</button></div></div>
+<div class="sheet show" id="title"><h1><img src="logo.webp" alt="ORBITAL REGISTA '66"></h1><div class="m"><button class="go" id="start">はじめから</button><p>声はいらない。<br>指で、11人を動かせ。</p></div></div>
 <div class="sheet" id="pick"><div class="grp"><h3>自分の国</h3><div class="nats" id="ownC"></div></div><div class="grp"><h3>相手の国</h3><div class="nats" id="oppC"></div></div><div class="grp"><h3>メインの布陣</h3><div class="forms" id="mainF"></div></div><div class="grp"><h3>サブの布陣（試合中に切り替え）</h3><div class="forms" id="subF"></div></div><div class="pbtn"><button class="go alt" id="back">もどる</button><button class="go" id="kick">試合へ</button></div></div>
 <div class="sheet" id="card"><div class="paper" id="paper"></div><div class="btns"><button class="go" id="next"></button><button class="go alt" id="other"></button></div></div>
 <div id="load"><span>会場を組み立てています</span><div><i id="bar"></i></div></div>
@@ -573,7 +575,6 @@ function tick(dt){time+=dt;if(!paused){const L=later;later=[];for(const e of L)e
   c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);if(mode!=='title'&&mode!=='pick'){board(g,q||dt*.2,time,ges);overlay(paused?0:dt)}}}
 window.__t={tick,get g(){return g},get mode(){return mode},get ges(){return ges},SV,P2:(...a)=>P2(...a),newMatch,card,get port(){return port}};
 // ---- 題名の飾り ----
-$('deco').innerHTML=`<g fill="none" stroke="#E0A526" stroke-width="3"><ellipse cx="195" cy="700" rx="250" ry="74" transform="rotate(-14 195 700)"/></g><circle cx="195" cy="700" r="120" fill="#1F6E78"/><g stroke="#F2EBE0" stroke-width="2.5" fill="none"><path d="M75 700h240M195 580v240"/><circle cx="195" cy="700" r="34"/></g><path d="M-52 760A250 74 -14 0 0 440 636" fill="none" stroke="#E0A526" stroke-width="7"/>${[[-20,770],[96,785],[318,712],[424,640]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="13" fill="${['#D95B30','#F2EBE0','#D95B30','#2B2A29'][i]}" stroke="#2B2A29" stroke-width="3"/>`).join('')}`;
 // ---- 起動 ----
 async function need(own,opp){const P=[...new Set(squad(own,opp).flat().map(l=>l.p))],U=P.flatMap(p=>[`chars/${p}.webp`,`chars/${same_(p)}f.webp`]).filter(u=>!imgs.has(u));if(!U.length)return;let n=0;$('bar').style.width='0';$('load').style.display='grid';await Promise.all(U.map(u=>getImg(u).then(()=>{$('bar').style.width=++n/U.length*100+'%'})))}
 const ready=()=>{$('load').style.display='none';window.__ready=true};
