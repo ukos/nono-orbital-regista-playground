@@ -69,6 +69,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <div class="sheet" id="pick"><div class="grp"><h3>自分の国</h3><div class="nats" id="ownC"></div></div><div class="grp"><h3>相手の国</h3><div class="nats" id="oppC"></div></div><div class="grp"><h3>メインの布陣</h3><div class="forms" id="mainF"></div></div><div class="grp"><h3>サブの布陣（試合中に切り替え）</h3><div class="forms" id="subF"></div></div><div class="pbtn"><button class="go alt" id="back">もどる</button><button class="go" id="kick">試合へ</button></div></div>
 <div class="sheet" id="card"><div class="paper" id="paper"></div><div class="btns"><button class="go" id="next"></button><button class="go alt" id="other"></button></div></div>
 <div id="load"><span>会場を組み立てています</span><div><i id="bar"></i></div></div>
+<script>/* 起動できないときは、止まったままにせず伝える */addEventListener('error',()=>{if(!window.__ready&&!window.__ok){const l=document.getElementById('load');if(l)l.innerHTML='<span>この端末のブラウザーでは<br>立体の画面を表示できませんでした</span>'}});</script>
 <script src="three.min.js"></script><script>
 // ===== サッカーの中身（描画なし） =====
 // 単位はメートル。x:0..105（チーム0は x+ へ攻める）、y:0..68（画面の手前が 68）
